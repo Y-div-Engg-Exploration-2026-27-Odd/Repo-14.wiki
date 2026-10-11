@@ -297,20 +297,3 @@ The dispense bot comprises four subsystems: material, data, spatial and energy. 
 | Data ↔ Energy | Power and electrical signals | The controller, wireless module, load-cell amplifier and sensors require regulated power. | Prevent motor electrical noise and voltage drops from disrupting measurements or communication. |
 | Data ↔ Spatial | Position and operating information | The controller uses the bot position and operating state to manage dispensing and movement. | Permit dispensing only when the bot is positioned correctly and, if required, not moving. |
 | Spatial ↔ Energy | Movement resistance and power demand | The material load, terrain, wheel size and chassis geometry defines the power needs for movement. | Keep the centre of mass low, and ensure the battery power is sufficient for the expected operations. |
-### 5.5.3 Detailed Description
-#### 1. Material Subsystem
-The material subsystem consists of the hopper, auger and wheels. This subsystem is responsible for storing and transporting cement. The hopper needs to be covered to prevent moisture ingress and reduce dust emission. The auger transfers cement to the outlet, and its rotation speed determines the dispensing rate. The outlet needs to be positioned such that the dispensed cement falls into the desired location.
-#### 2. Data Subsystem
-The data subsystem consists of the controller, wireless module, load cell and software. The controller accepts the operator input and regulates the dispensing motor based on the measured weight. The wireless module connects to the operator’s device and relays information about the dispensing progress. The data subsystem needs to be calibrated to measure the dispensed quantity accurately.
-#### 3. Spatial Subsystem
-The spatial subsystem consists of the hopper, auger, wheels, chassis and other structural elements. It defines the size, shape and arrangement of the dispensing bot. The hopper should be mounted in a way that centres its mass over the wheels for stability. The dispensing outlet and measurement mechanism should be located in positions that do not interfere with other components.
-#### 4. Energy Subsystem
-The energy subsystem consists of the battery and power regulators. It supplies the power to the dispensing bot’s motors and electronics. A battery with sufficient capacity should be selected based on the motor ratings and expected operations. The power regulators should isolate the controller and sensors from large voltage variations.
-
-
-
-
-
-
-
-
