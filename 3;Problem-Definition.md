@@ -8,15 +8,18 @@ xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
 xmlns="http://www.w3.org/TR/REC-html40">
 
 
-**3.2- Basic Survey And Requirements**
 
+<head>
+
+**3.2- Basic survey And Requirements**
+
+Basic Survey
+Existing solutions
 Manual scooping and pouring: dusty, tiring, quantity judged by eye
 Batching plants and concrete pumps: too large and costly, fixed in place
 Gravity feeders: cannot move or measure what they release
 Screw-conveyor dosers: accurate, but fixed, not mobile
 Gap: no small, low-cost, mobile unit combines storage, transport and measured dispensing.
-
-
 
 **Basic Requirements**
 Functional
@@ -38,7 +41,6 @@ Safety
 Red emergency stop that cuts power to all motors
 Workers kept clear of the travel path
 Clean after use, and inspect wheels and nozzle regularly
-<head>
 
 <meta name=ProgId content=Word.Document>
 <meta name=Generator content="Microsoft Word 15">
