@@ -1,5 +1,3 @@
-## Problem Statement – Version 1: Identifying and Establishing Constraints
-
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
 xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
@@ -789,12 +787,11 @@ Sr.no | Questions | Answers | Objective | function | constraint
 19 | How should you store the robot at the end of a long   work week? | Cleaned, powered down, and parked in a dry, secure   storage area |   |   | Yes
 20 | Why is it important to clean the mixing drum   immediately after finishing a pour? | to prevent the leftover concrete from hardening   permanently inside |   | Yes |  
 
-
-
 <!--EndFragment-->
 </body>
-
 </html>
+
+## Problem Statement – Version 1: Identifying and Establishing Constraints
 
 There is a need for a compact, low-cost, mobile cement dispensing system that can carry dry cement to a work location and dispense a controlled, measurable amount with minimal manual handling, in place of today's hand carrying, scooping and pouring with the quantity judged by eye. The system must be designed within the following constraints. It is a <mark><b>small-scale prototype</b></mark>, about <mark><b>45 to 50 cm long, 25 to 30 cm wide and 30 to 35 cm high</b></mark>, with a <mark><b>small payload of about 2 to 5 kg</b></mark> of <mark><b>dry cement only</b></mark>. It excludes <mark><b>cement mixing, wet concrete, fully autonomous navigation and heavy industrial loads</b></mark>. It is meant for <mark><b>reasonably level or lightly uneven surfaces</b></mark>, under a <mark><b>human operator who supervises and refills it</b></mark>, with <mark><b>reliable wireless control over a short site distance</b></mark>. It must dispense <mark><b>within about ±5 to 10% of the set quantity</b></mark> and run for <mark><b>at least one full working session on a single battery charge</b></mark>. Its motors, bearings, sensors and electronics must be <mark><b>protected from cement dust and moisture</b></mark>, and its hopper must <mark><b>avoid bridging and clogging</b></mark>. <mark><b>Load-cell readings must stay stable</b></mark> despite vibration, and the frame must be <mark><b>strong enough for the load yet light and economical</b></mark>. The whole bot must be built within a <mark><b>limited budget and time</b></mark>, from <mark><b>easily available components</b></mark>, and be <mark><b>simple enough for a non-technical operator</b></mark> to use. The problem is therefore to design a small, affordable, wirelessly operated bot that delivers accurate, repeatable and safe dispensing while staying within these limits of size, load, accuracy, power, protection, cost and time.
 
