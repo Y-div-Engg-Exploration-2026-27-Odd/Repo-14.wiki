@@ -7,35 +7,7 @@ xmlns:w="urn:schemas-microsoft-com:office:word"
 xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
 xmlns="http://www.w3.org/TR/REC-html40">
 
-3.2- Basic Survey And Requirements
 
-Manual scooping and pouring: dusty, tiring, quantity judged by eye
-Batching plants and concrete pumps: too large and costly, fixed in place
-Gravity feeders: cannot move or measure what they release
-Screw-conveyor dosers: accurate, but fixed, not mobile
-Gap: no small, low-cost, mobile unit combines storage, transport and measured dispensing.
-
-
-Basic Requirements
-Functional
-Move in all directions and stop immediately in an emergency
-Store 2–5 kg of dry cement without clogging or spillage
-Dispense on command and control the flow
-Measure the quantity (load cell or timer) and stop at the set amount
-Receive commands wirelessly and show the amount, status and faults
-Sense obstacles and stop
-Supply power with battery protection, on a rigid frame
-Constraints
-Size about 45–50 × 25–30 × 30–35 cm
-Accuracy within ±5–10%
-At least one full working session per charge
-Electronics protected from dust and moisture
-Low cost, easily available parts, simple for a non-technical operator
-Dry cement only, with no mixing or autonomous navigation
-Safety
-Red emergency stop that cuts power to all motors
-Workers kept clear of the travel path
-Clean after use, and inspect wheels and nozzle regularly
 <head>
 
 <meta name=ProgId content=Word.Document>
