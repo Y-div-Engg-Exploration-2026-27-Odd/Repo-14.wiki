@@ -65,7 +65,6 @@ Clean after use, and inspect wheels and nozzle regularly
 
 3.3 identifying clients objectives
 
-Accurate
 1. Able to dispense a controlled, measurable amount of cement
 2. Accurate and repeatable (within about ±5 to 10% of the set quantity)
 3. Able to let the user set the quantity, and stop at it
