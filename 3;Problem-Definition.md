@@ -7,7 +7,28 @@ xmlns:w="urn:schemas-microsoft-com:office:word"
 xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
 xmlns="http://www.w3.org/TR/REC-html40">
 
-
+Sr.no | Questions | Answers | Objective | function | constraint
+-- | -- | -- | -- | -- | --
+1 | part of the robot holds the dry cement powder before   mixing? | The hopper |   | Yes |  
+2 | where is the safest place to plug in and recharge the   robot's battery? | The dispensing nozzle or chute |   | Yes |  
+3 | which internal mechanical part blends the cement   powder and water together? | The mixing paddle or drum |   | Yes |  
+4 | What provides the primary working energy for a   standard modern construction bot? | A heavy-duty rechargeable battery pack |   |   | Yes
+5 | What provides the primary working energy for a   standard modern construction bot | To support heavy weight and stay stable on rough   terrain |   |   | Yes
+6 | What is the primary job of a cement dispenser bot? | Mixing and accurately pouring concrete | Yes |   |  
+7 | Why do water sensors matter during the mixing   process? How is a basic cement dispenser   bot typically steered during work? | They ensure the concrete consistency is neither too   dry nor too runny | Yes |   |  
+8 | How is a basic cement dispenser bot typically steered   during work? | Using a remote control or digital dashboard panel |   | Yes |  
+9 | How do you manage the speed at which the concrete   pours out? | By adjusting the flow valve or pump speed via the   control panel |   | Yes |  
+10 | How do you manage the speed at which the concrete   pours out? | Confirm dry material and water supply   levels are adequate |   |   | Yes
+11 | What is the main purpose of the large red Emergency   Stop (E-stop) button? | To instantly cut power to all moving parts and motors   during danger |   | Yes |  
+12 | What basic safety gear should a   beginner operator wear near the operating bot? | A hard hat, safety glasses, and sturdy work boots |   |   | Yes
+13 | Why must workers stay clear of the robot's active   travel path? | To prevent crush injuries or collisions with the   heavy motorized chassis |   |   | Yes
+14 | Why should you avoid touching wet concrete mixes with   bare skin? | Wet cement is alkaline and can cause skin irritation   or chemical burns |   |   | Yes
+15 | Where is the safest place to plug in and recharge the   robot's battery? | In a designated, dry, well-ventilated charging   station area |   |   | Yes
+16 | Why must you clean the mixing drum immediately after   finishing a pour? | To prevent the leftover concrete from hardening   permanently inside |   | Yes |  
+17 | What regular check should you perform on the wheels   or tracks before starting work? | Inspect for cracks, loose bolts, or debris stuck in   the tread |   |   | Yes
+18 | Why is it important to inspect fluid hoses and   nozzles for blockages? | To ensure smooth and accurate delivery   flow without clogging |   | Yes |  
+19 | How should you store the robot at the end of a long   work week? | Cleaned, powered down, and parked in a dry, secure   storage area |   |   | Yes
+20 | Why is it important to clean the mixing drum   immediately after finishing a pour? | to prevent the leftover concrete from hardening   permanently inside |   | Yes | 
 
 <head>
 
@@ -799,30 +820,7 @@ table.MsoTableGrid
 
 <body lang=EN-IN style='tab-interval:36.0pt;word-wrap:break-word'>
 <!--StartFragment-->
-
-
-Sr.no | Questions | Answers | Objective | function | constraint
--- | -- | -- | -- | -- | --
-1 | part of the robot holds the dry cement powder before   mixing? | The hopper |   | Yes |  
-2 | where is the safest place to plug in and recharge the   robot's battery? | The dispensing nozzle or chute |   | Yes |  
-3 | which internal mechanical part blends the cement   powder and water together? | The mixing paddle or drum |   | Yes |  
-4 | What provides the primary working energy for a   standard modern construction bot? | A heavy-duty rechargeable battery pack |   |   | Yes
-5 | What provides the primary working energy for a   standard modern construction bot | To support heavy weight and stay stable on rough   terrain |   |   | Yes
-6 | What is the primary job of a cement dispenser bot? | Mixing and accurately pouring concrete | Yes |   |  
-7 | Why do water sensors matter during the mixing   process? How is a basic cement dispenser   bot typically steered during work? | They ensure the concrete consistency is neither too   dry nor too runny | Yes |   |  
-8 | How is a basic cement dispenser bot typically steered   during work? | Using a remote control or digital dashboard panel |   | Yes |  
-9 | How do you manage the speed at which the concrete   pours out? | By adjusting the flow valve or pump speed via the   control panel |   | Yes |  
-10 | How do you manage the speed at which the concrete   pours out? | Confirm dry material and water supply   levels are adequate |   |   | Yes
-11 | What is the main purpose of the large red Emergency   Stop (E-stop) button? | To instantly cut power to all moving parts and motors   during danger |   | Yes |  
-12 | What basic safety gear should a   beginner operator wear near the operating bot? | A hard hat, safety glasses, and sturdy work boots |   |   | Yes
-13 | Why must workers stay clear of the robot's active   travel path? | To prevent crush injuries or collisions with the   heavy motorized chassis |   |   | Yes
-14 | Why should you avoid touching wet concrete mixes with   bare skin? | Wet cement is alkaline and can cause skin irritation   or chemical burns |   |   | Yes
-15 | Where is the safest place to plug in and recharge the   robot's battery? | In a designated, dry, well-ventilated charging   station area |   |   | Yes
-16 | Why must you clean the mixing drum immediately after   finishing a pour? | To prevent the leftover concrete from hardening   permanently inside |   | Yes |  
-17 | What regular check should you perform on the wheels   or tracks before starting work? | Inspect for cracks, loose bolts, or debris stuck in   the tread |   |   | Yes
-18 | Why is it important to inspect fluid hoses and   nozzles for blockages? | To ensure smooth and accurate delivery   flow without clogging |   | Yes |  
-19 | How should you store the robot at the end of a long   work week? | Cleaned, powered down, and parked in a dry, secure   storage area |   |   | Yes
-20 | Why is it important to clean the mixing drum   immediately after finishing a pour? | to prevent the leftover concrete from hardening   permanently inside |   | Yes |  
+ 
 
 <!--EndFragment-->
 </body>
