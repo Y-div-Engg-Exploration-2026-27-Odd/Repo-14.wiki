@@ -226,6 +226,18 @@ Design 3 is a reference point for the comparison, and does not have load measuri
 ## 5.2 Selected Design
 Recommended concept: Design 1 — Mobile auger-based cement dispenser with load-cell feedback and wireless control.
 Design 1 has the best provisional weighted score of 77. It provides the combination of controlled dispensing, quantity measurement, portability and wireless operation.
+
+
+
+
+
+
+
+<img width="1448" height="1086" alt="WhatsApp Image 2026-10-13 at 15 32 30" src="https://github.com/user-attachments/assets/525a6260-7c1e-40a4-b37d-6a17c5e3f826" />
+
+
+
+
 ### Justification for the choice
 1. Dispensing Accuracy: The use of a load cell in design 1 allows measuring of the dispensed quantity, rather than relying on visual estimation.
 2. Controlled Flow: An auger allows regulation of the material flow and reduction of dust compared to a gravity gate.
