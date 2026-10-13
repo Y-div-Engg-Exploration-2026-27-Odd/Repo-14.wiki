@@ -1,5 +1,19 @@
 ESTABLISHING FUNCTIONS 
 
+Sub-functions:
+Store cement: rigid hopper
+Feed cement: screw conveyor
+Control cement flow: stepper motor
+Receive wireless commands: remote link
+Process commands and control: microcontroller
+Detect obstacles: ultrasonic sensor
+Move the bot: 4-wheel drive
+Supply power: Li-ion battery
+Support all parts: aluminium frame
+Flows between functions:
+Material: store → feed → control flow → dispense.
+Signal: receive command → process → flow control and move. Detect obstacle → process → stop.
+Energy: supply power → controller, stepper, wheel motors, sensor.
 
 
 
