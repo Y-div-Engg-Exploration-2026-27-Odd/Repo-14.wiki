@@ -10,6 +10,7 @@ ESTABLISHING FUNCTIONS
 
 FUNCTION TREE
 
+<img width="980" height="596" alt="WhatsApp Image 2026-10-12 at 11 59 53 PM" src="https://github.com/user-attachments/assets/4639ffff-1e70-4f86-b6fa-5e5738483fec" />
 
 
 
