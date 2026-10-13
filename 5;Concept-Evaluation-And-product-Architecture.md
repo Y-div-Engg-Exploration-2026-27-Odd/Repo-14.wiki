@@ -93,6 +93,12 @@ Design 3 establishes the baseline performance for a hopper with a mobile gate.
 Recommended concept: Design 1 – mobile auger-based cement dispenser with load-cell feedback and wireless control
 It has the highest weighted score (77) among the four options and offers the best combination of controlled material flow, measurement, and remote operation. It also incorporates several desirable features that can be added later, such as a battery indicator, low-material warning, and dispensing logs.
 <img width="1600" height="1200" alt="image" src="https://github.com/user-attachments/assets/be1019e8-2033-45a5-a79c-b8b52708bc30" />
+ 
+
+<img width="1448" height="1086" alt="WhatsApp Image 2026-10-13 at 3 32 30 PM" src="https://github.com/user-attachments/assets/db741896-e79e-4a98-a206-86a8d1fcbd35" />
+
+
+
 
 ### 5.2.1 Reasons for Selecting Design 1
 1. Dispensing accuracy: The system includes a load cell to measure cement weight instead of relying on the operator’s perception
