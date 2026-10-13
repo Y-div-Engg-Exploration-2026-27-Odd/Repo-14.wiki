@@ -63,6 +63,33 @@ Red emergency stop that cuts power to all motors
 Workers kept clear of the travel path
 Clean after use, and inspect wheels and nozzle regularly
 
+3.3 identifying clients objectives
+
+Accurate
+1. Able to dispense a controlled, measurable amount of cement
+2. Accurate and repeatable (within about ±5 to 10% of the set quantity)
+3. Able to let the user set the quantity, and stop at it
+3. Able to show the dispensed amount, status and faults to the user
+Mobile and capable
+5. Able to carry dry cement to the work location with minimal manual handling
+6. Able to move in all directions and stop immediately in an emergency
+7. Able to avoid obstacles
+8. Able to run a full working session on one battery charge
+9. Reliable on level or lightly uneven surfaces
+Easy and safe to use
+10. Operated wirelessly from a safe distance, clear of dust
+11. Simple enough for a non-technical operator
+12. Easy to refill, clean and maintain
+13. Safe for workers, with less dust exposure and physical strain
+Reliable with cement
+14. Able to keep the cement dry and feed it without clogging, bridging or spillage
+15. Protected against cement dust and moisture
+16. Stable in its measurement despite vibration
+Practical
+17. Compact (about 45-50 x 25-30 x 30-35 cm) with a 2-5 kg payload
+18. Low-cost and built from easily available components
+19. Light but strong enough for the load
+
 <meta name=ProgId content=Word.Document>
 <meta name=Generator content="Microsoft Word 15">
 <meta name=Originator content="Microsoft Word 15">
