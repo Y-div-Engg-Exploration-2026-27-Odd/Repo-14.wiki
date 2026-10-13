@@ -233,7 +233,7 @@ Design 1 has the best provisional weighted score of 77. It provides the combinat
 
 
 
-<img width="1448" height="1086" alt="WhatsApp Image 2026-10-13 at 15 32 30" src="https://github.com/user-attachments/assets/525a6260-7c1e-40a4-b37d-6a17c5e3f826" />
+
 
 
 
