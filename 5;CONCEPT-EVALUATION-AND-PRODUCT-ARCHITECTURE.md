@@ -277,6 +277,57 @@ The final configuration depends on the measurement method: does the load cell me
 ### 5.3.2 Architecture Description
 The mobile platform carries the hopper, metering mechanism and power supply. The hopper holds dry cement and feeds the metering mechanism. The motorised auger transports cement to the outlet, while the load cell measures the dispensed quantity. The control system receives operator input and regulates the motor. The power system distributes the power to the motors and electronics. The safety system protects the operator and equipment.
 ## 5.4 Function Clustering
+
+
+
+# Cement-Dispensing Mobile Prototype
+
+## Overview
+
+A small autonomous (or semi-autonomous) cart that carries cement in a hopper and meters it out through a rotary vane gate while driving along a path.
+
+## Components List
+
+| No. | Component |
+|-----|-----------|
+| 1 | Hopper lid |
+| 2 | Cement bed |
+| 3 | Central wheel / rotor |
+| 4 | Rotary vane gate (with gearmotor vane drive) |
+| 5 | Straight chute |
+| 6 | Arduino + motor driver (controller) |
+| 7 | Power bank |
+| 8 | IR obstacle sensor |
+| 9 | Chain / belt drive |
+| 10 | DC drive motor |
+| 11 | Rear drive wheel |
+| 12 | Front caster |
+| 13 | PVC / acrylic chassis |
+
+## Mechanisms and Where They Are Used
+
+| No. | Mechanism | Location in Prototype | Function |
+|-----|-----------|-----------------------|----------|
+| 1 | Gravity feed (hopper) | Hopper (1) and cement bed (2) | Tapered funnel lets cement flow to the outlet by gravity. |
+| 2 | Rotary vane (star-wheel) metering | Central rotor (3) inside vane gate (4) | Each pocket holds a fixed volume of cement, releasing it in measured doses. Acts as an air-lock/gate that stops flow when stationary. |
+| 3 | Gearmotor drive (speed reduction) | Vane drive motor beside the rotor | Reduces speed and increases torque so the vane wheel turns slowly and strongly against the cement load. |
+| 4 | Direct shaft coupling | Shaft between gearmotor and rotor (3) | Transfers rotation straight to the vane wheel. |
+| 5 | Gravity discharge chute | Straight chute (5) below the rotor | Guides metered cement to the ground in a straight, controlled stream. |
+| 6 | Belt / chain drive | Between DC drive motor (10) and rear drive wheel (11) via (9) | Transmits power, allows speed/torque reduction, and absorbs shock (belt). |
+| 7 | Wheeled locomotion (rear drive + front caster) | Rear drive wheel (11), front caster (12) | Rear wheel propels the cart; swiveling caster supports the front and allows turning. |
+| 8 | Electronic control (microcontroller + driver) | Controller (6) | Reads the sensor, switches drive and vane motors on/off, and sets speed. |
+| 9 | Sensor-based obstacle detection | IR obstacle sensor (8) at the front | Detects objects ahead and signals the controller to stop or avoid; prevents dispensing in the wrong place. |
+| 10 | Portable DC power supply | Power bank (7) | Powers the electronics and motors. |
+| 11 | Structural frame | PVC / acrylic chassis (13) | Light, rigid base holding hopper, motors, electronics and wheels. |
+
+## Working Sequence
+
+1. Cement is loaded into the hopper (1, 2) and the lid is closed.
+2. The power bank (7) energizes the controller (6).
+3. The controller runs the DC drive motor (10); the belt/chain drive (9) turns the rear wheel (11), moving the cart on the rear wheel and front caster (12).
+4. The gearmotor turns the rotary vane gate (3, 4), metering cement into the straight chute (5) and onto the ground.
+5. If the IR sensor (8) detects an obstacle, the controller stops the drive motor and/or the vane motor.
+
 Function clustering groups functions into clusters that define modules for construction, testing, maintenance and development.
 | Function Cluster | Functions | Components Involved |
 |:---|:---|:---|
