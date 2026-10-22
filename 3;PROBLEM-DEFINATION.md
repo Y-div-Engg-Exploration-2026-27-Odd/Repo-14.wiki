@@ -85,7 +85,7 @@ Reliable with cement
 15. Protected against cement dust and moisture
 16. Stable in its measurement despite vibration
 Practical
-17. Compact (about 45-50 x 25-30 x 30-35 cm) with a 2-5 kg payload
+17. Compact payload
 18. Low-cost and built from easily available components
 19. Light but strong enough for the load
 
