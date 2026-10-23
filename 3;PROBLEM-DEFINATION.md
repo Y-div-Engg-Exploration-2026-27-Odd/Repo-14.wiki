@@ -65,30 +65,26 @@ Clean after use, and inspect wheels and nozzle regularly
 
 3.3 identifying clients objectives
 
-1. Able to dispense a controlled, measurable amount of cement
-2. Accurate and repeatable (within about ±5 to 10% of the set quantity)
-3. Able to let the user set the quantity, and stop at it
-3. Able to show the dispensed amount, status and faults to the user
-Mobile and capable
-5. Able to carry dry cement to the work location with minimal manual handling
-6. Able to move in all directions and stop immediately in an emergency
-7. Able to avoid obstacles
-8. Able to run a full working session on one battery charge
-9. Reliable on level or lightly uneven surfaces
-Easy and safe to use
-10. Operated wirelessly from a safe distance, clear of dust
-11. Simple enough for a non-technical operator
-12. Easy to refill, clean and maintain
-13. Safe for workers, with less dust exposure and physical strain
-Reliable with cement
-14. Able to keep the cement dry and feed it without clogging, bridging or spillage
-15. Protected against cement dust and moisture
-16. Stable in its measurement despite vibration
-Practical
-17. Compact payload
-18. Low-cost and built from easily available components
-19. Light but strong enough for the load
-
+1. Reduce workers’ exposure to cement dust.
+2. Reduce manual carrying, scooping, and pouring.
+3. Transport dry cement to the work location.
+4. Carry a dry-cement payload of 2–5 kg.
+5. Fit within the specified dimensions of approximately 45–50 × 25–30 × 30–35 cm.
+6. Operate on level or lightly uneven surfaces.
+7. Move in all directions as required by the design.
+8. Stop immediately in an emergency.
+9. Detect obstacles and stop to avoid collisions.
+10. Store a full batch of dry cement securely.
+11. Keep the cement dry during operation.
+12. Dispense cement on command through a controlled mechanism.
+13. Direct the cement outflow to the intended location.
+14. Measure the quantity dispensed using a load cell or timer.
+15. Stop dispensing when the user-set quantity is reached.
+16. Achieve dispensing accuracy within ±5–10%.
+17. Provide repeatable dispensing with minimal spillage and clogging.
+18. Receive user commands and quantity settings wirelessly.
+19. Display the dispensed amount, operating status, and faults.
+20. Run for a full working session on one battery charge while remaining affordable, dust- and moisture-protected, and simple to refill, clean, and maintain.
 <meta name=ProgId content=Word.Document>
 <meta name=Generator content="Microsoft Word 15">
 <meta name=Originator content="Microsoft Word 15">
