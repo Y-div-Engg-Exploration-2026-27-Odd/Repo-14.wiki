@@ -24,8 +24,7 @@ Energy: supply power → controller, stepper, wheel motors, sensor.
 
 FUNCTION TREE
 
-<img width="980" height="596" alt="WhatsApp Image 2026-10-12 at 11 59 53 PM" src="https://github.com/user-attachments/assets/4639ffff-1e70-4f86-b6fa-5e5738483fec" />
-
+<img width="1839" height="855" alt="image" src="https://github.com/user-attachments/assets/a790bdad-363a-455d-93c4-82f55ef8d5c0" />
 
 
 
