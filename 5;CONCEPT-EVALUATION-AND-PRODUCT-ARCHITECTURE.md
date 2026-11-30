@@ -101,268 +101,521 @@ It has the highest weighted score (77) among the four options and offers the bes
 
 
 ### 5.2.1 Reasons for Selecting Design 1
-1. Dispensing accuracy: The system includes a load cell to measure cement weight instead of relying on the operator’s perception
-2. Controlled material flow: A motorized auger lets the operator regulate the material flow instead of using a manual gate
-3. Reduced dust exposure: An enclosed hopper and auger reduce cement dust in the working environment compared to manual scooping and pouring
-4. Portability: A wheeled base lets the operator transport the dispenser to the desired location
-5. Wireless operation: The operator can set the target weight and start/stop dispensing from a distance
-6. Expandable design: The dispenser can be upgraded to indicate low material levels and include dispensing records
-### 5.2.2 Engineering Considerations
-- The hopper and auger need to be durable against abrasive materials and resistant to corrosion
-- The hopper geometry should facilitate free material flow to avoid clogging
-- Vibration effects on the load cell need to be minimized by isolating it from the main frame
-- The dispenser’s microcontroller should be programmed to account for material inertia to avoid over-dispensing
-- Moving parts should be protected by covers, and an emergency stop should be included
-- Electronics should be protected from dust and physical damage
-- The dispensing accuracy, mobility, and overall cost need to be validated by prototyping
-Prototype recommendation: A small-scale prototype should use a wheeled stand, an enclosed hopper, a low-voltage gear motor, an auger, a load cell, a microcontroller, a motor driver, a battery, and a wireless module. Test the dispensing mechanism on a stand before adding wheels and other features
-## 5.3 Product Architecture
-Product architecture refers to the way in which a product is organized into discrete elements.
-### 5.3.1 Main Product Modules
+
+### Design | Dimensions | Components | Circuit | Working Principle
+
+An autonomous cement dispensing robot designed to reduce manual labour in cement transportation and dispensing at construction sites. The prototype integrates a rear-wheel two-wheel-drive mechanism, cement storage hopper, screw agitator, stepper motor-operated dispensing gate, and IR-based obstacle detection system.
+
+---
+
+##  1. Project Overview
+
+The Autonomous Cement Dispenser is a compact, battery-powered mobile robot designed to transport dry cement and dispense it at the required location with minimal human intervention.
+
+The system uses two DC motors to drive the rear wheels, while the front wheels provide passive support. A screw agitator transfers cement from the hopper towards the dispensing outlet, and a stepper motor controls the opening and closing of the dispensing gate.
+
+An Arduino UNO acts as the main controller and coordinates the movement, material feeding, dispensing, and obstacle detection mechanisms.
+
+### Main Features
+
+- Rear-wheel two-wheel-drive mechanism.
+- Two DC motors for robot movement.
+- Approximately 10-litre cement storage hopper.
+- Screw agitator for continuous cement feeding.
+- Stepper motor-operated dispensing gate.
+- IR-based obstacle detection.
+- Arduino UNO-based control system.
+- 12 V rechargeable battery supply.
+- 5 V buck converter for voltage regulation.
+- Lightweight acrylic sheet chassis.
+- Compact and modular construction.
+
+---
+
+## 2. Problem Statement
+
+There is a need for a compact, low-cost, mobile cement dispensing system that can transport dry cement to the required construction location and dispense it with minimal manual handling, reducing workers' exposure to cement dust and physical strain.
+
+The prototype is designed within approximate dimensions of **480 × 380 × 360 mm**, including wheels, with a main chassis size of **400 × 300 mm** and a cement hopper capacity of approximately **10 litres (0.35 ft³)**.
+
+The system uses a rear-wheel two-wheel-drive arrangement powered by two DC motors and operates using a 12 V battery. A screw agitator driven by a 12 V geared DC motor moves cement towards the dispensing outlet and helps prevent material blockage.
+
+A stepper motor-operated gate controls the cement discharge through an approximately 50 × 50 mm opening. An Arduino UNO coordinates the operation of the motors and dispensing mechanism, while an IR sensor detects obstacles and initiates the programmed safety response.
+
+The complete prototype uses an acrylic sheet frame and commonly available electronic components to achieve a compact, affordable, and easy-to-maintain design.
+
+The main objective is to integrate cement storage, transportation, material feeding, controlled dispensing, and obstacle detection into a single mobile prototype.
+
+---
+
+##  3. Basic Survey and Requirements
+
+### 3.1 Basic Survey
+
+**Existing Solutions**
+
+- Manual cement handling: Requires workers to carry, scoop, and pour cement manually, creating dust and physical strain.
+- Traditional cement transportation: Uses wheelbarrows and manual labour, requiring continuous human effort.
+- Large cement dispensing machines: Expensive, bulky, and unsuitable for small construction requirements.
+- Gravity-based dispensers: Allow cement to flow but provide limited control over material discharge.
+- Screw conveyor systems: Help move cement and prevent clogging but are generally used in fixed installations.
+
+**Gap:**
+
+There is a need for a compact, low-cost, mobile cement dispenser that combines cement storage, transportation, obstacle detection, and automatic dispensing in a single system.
+
+### 3.2 Basic Requirements
+
+**Functional Requirements**
+
+- Move around the construction area using a rear-wheel two-wheel-drive mechanism.
+- Transport dry cement from one location to another.
+- Store cement securely inside a hopper.
+- Prevent cement from spilling during movement.
+- Move cement towards the outlet using a screw agitator.
+- Dispense cement through an automatically controlled gate.
+- Control the dispensing gate using a stepper motor.
+- Detect obstacles using an IR sensor.
+- Prevent dispensing when an obstacle is detected.
+- Control the complete operation using an Arduino-based system.
+- Supply power to the motors and electronic components using a battery.
+
+**Constraints**
+
+- Compact design suitable for small construction areas.
+- Hopper capacity of approximately 10 litres.
+- Two-wheel drive using two DC motors.
+- Operate using a 12 V battery.
+- Use a buck converter to provide regulated 5 V power.
+- Low-cost design using easily available components.
+- Suitable for handling dry cement only.
+- Electronics should be protected from cement dust.
+- Simple construction, operation, and maintenance.
+
+**Safety Requirements**
+
+- Detect obstacles during robot movement.
+- Prevent cement dispensing when an obstacle is detected.
+- Ensure stable movement while carrying cement.
+- Secure the hopper to avoid material spillage.
+- Protect electrical connections from cement dust.
+- Clean the hopper and screw agitator regularly.
+- Inspect wheels, motors, and dispensing mechanisms periodically.
+
+---
+
+##  4. Identifying Clients' Objectives
+
+1. Reduce workers' exposure to cement dust.
+2. Reduce manual effort in carrying and handling cement.
+3. Transport cement to the required construction location.
+4. Provide a stable and mobile wheel-drive system.
+5. Store cement safely inside a hopper.
+6. Prevent cement from spilling during transportation.
+7. Make the robot compact and easy to operate.
+8. Ensure smooth movement on construction surfaces.
+9. Automatically move cement towards the dispensing outlet.
+10. Prevent cement from getting stuck inside the hopper.
+11. Dispense cement through an automatic gate mechanism.
+12. Control the flow of cement during dispensing.
+13. Detect obstacles in the robot's path.
+14. Prevent dispensing when an obstacle is detected.
+15. Automate movement and dispensing using a microcontroller.
+16. Provide a reliable power supply for motors and electronic components.
+17. Reduce human involvement in cement transportation and dispensing.
+18. Develop a low-cost, efficient, and easy-to-maintain prototype.
+
+---
+
+##  5. Prototype Dimensions and Specifications
+
+### 5.1 Main Prototype Dimensions
+
+| Parameter | Specification |
+|---|---|
+| Main chassis length | 400 mm |
+| Main chassis width | 300 mm |
+| Main assembly height | 360 mm |
+| Overall length (with wheels) | 480 mm |
+| Overall width (with wheels) | 380 mm |
+| Overall height | 360 mm |
+| Frame height | 80 mm |
+| Main prototype volume | 1.525 ft³ (approx.) |
+| Hopper capacity | 10 litres |
+| Hopper volume | 0.35 ft³ |
+
+### 5.2 Mechanical Specifications
+
+| Parameter | Specification |
+|---|---|
+| Drive arrangement | Rear-wheel 2WD |
+| Number of drive motors | 2 DC motors |
+| Front wheels | Passive support wheels |
+| Frame material | Acrylic sheet |
+| Hopper type | Covered tapered hopper |
+| Screw diameter | 25 mm |
+| Screw pitch | 25 mm |
+| Screw motor | 12 V DC geared motor |
+| Dispensing gate | Stepper motor-operated |
+| Gate opening | 50 × 50 mm |
+
+---
+
+##  6. Product Architecture
+
+Product architecture refers to the arrangement of a product into different physical modules, where each module performs a specific function.
+
+### 6.1 Main Product Modules
+
 | Module | Main Components | Primary Function |
-|:---|:---|:---|
-| Mobile Platform | Chassis, wheels, and drive motors | Moves the dispenser and carries cement |
-| Cement Storage | Hopper, lid, seals, and outlet | Stores cement and controls material flow |
-| Metering Mechanism | Auger, housing, bearings, and motor | Transfers material to the dispensing outlet |
-| Quantity Measurement | Load cell, mounting plate, and amplifier | Measures the weight of the dispensed material |
-| Control System | Microcontroller and motor drivers | Controls dispensing and motion |
-| Wireless Interface | Bluetooth/Wi-Fi module and operator interface | Communicates with the operator |
-| Power System | Battery, regulators, switches, and wiring | Distributes power to the dispenser subsystems |
-| Safety System | Emergency stop, covers, seals, and protections | Minimizes operator danger and equipment damage
-The final configuration depends on whether the load cell measures the entire hopper or a separate receiving weight platform. The quantity measurement function must be able to differentiate between the dispensed and the remaining material.
-### 5.3.2 Architecture Description
-The mobile platform holds the hopper, metering mechanism, power supply, and control electronics. The hopper stores cement and feeds it into the motorized auger. The auger rotates to transfer material to the dispensing outlet, where the load cell measures the dispensed quantity. The control system receives wireless input from the operator, regulates dispensing, and provides feedback on the quantity.
-The power system distributes power to the dispenser’s drive motor, auger, and electronics. The safety system ensures operator safety during dispensing and transport by protecting the operator from hazards and minimizing mechanical and electrical failures.
-## 5.4 Function Clustering
-Function clustering groups similar functions and integrates related components to form modules. Grouping similar functions into modules helps simplify the assembly, testing, and maintenance processes and supports future product development.
+|---|---|---|
+| Mobile Platform | Acrylic frame, wheels, DC motors | Moves the dispenser and carries cement |
+| Cement Storage | Hopper and lid | Stores dry cement |
+| Material Feeding | Screw agitator and geared motor | Transfers cement towards the outlet |
+| Dispensing Mechanism | Dispensing gate and stepper motor | Controls cement discharge |
+| Obstacle Detection | IR sensor | Detects obstacles |
+| Control System | Arduino UNO and L298N drivers | Controls movement and dispensing |
+| Power System | 12 V battery and buck converter | Supplies and regulates electrical power |
+| Structural System | Acrylic sheet and mounting supports | Supports the complete assembly |
+
+### 6.2 Architecture Description
+
+The mobile platform forms the base of the cement dispenser and supports the hopper, motors, battery, and electronic components.
+
+The rear-wheel drive arrangement uses two DC motors to provide movement, while the front wheels provide passive support.
+
+The cement storage module consists of a covered hopper that stores approximately 10 litres of dry cement.
+
+Cement moves towards the outlet through a screw agitator driven by a 12 V geared DC motor.
+
+The dispensing mechanism consists of a gate operated by a stepper motor. The gate controls the opening and closing of the cement outlet.
+
+The Arduino UNO acts as the main controller and coordinates the wheel motors, screw agitator, dispensing mechanism, and IR sensor.
+
+The power system consists of a 12 V battery and a buck converter that provides regulated 5 V power to compatible electronic components.
+
+The complete assembly is supported by an acrylic sheet frame.
+
+---
+
+## 7. Function Clustering
+
+Function clustering groups similar functions and associated components into separate modules.
+
+### 7.1 Function Cluster Table
+
 | Function Cluster | Functions | Components |
-|:---|:---|:---|
-| Mobility | Move, steer, and stop the bot | Chassis, wheels, and motor drives |
-| Storage | Store cement and protect it from environmental effects | Hopper, lid, and structural frame |
-| Material Flow | Transfer material to the dispensing outlet | Auger, bearings, and motor |
-| Quantity Measurement | Measure the dispensed material | Load cell, amplifier, and controller |
-| Wireless Control | Communicate with the operator | Bluetooth/Wi-Fi module and interface |
-| Feedback Control | Regulate dispensing and motor speed | Microcontroller and motor driver |
-| Power Supply | Store and distribute power | Battery, regulators, switches, and wiring |
-| Safety and Dust Management | Reduce cement dust exposure and operator risk | Enclosures, guards, emergency stop, and filters
-### Function Cluster Descriptions
-1. Mobility: This cluster moves the dispenser to the desired location and orients it for dispensing
-2. Storage: This cluster holds the material in a covered compartment to protect it from the elements
-3. Material flow: This cluster transports the material to the dispensing outlet using a screw conveyor
-4. Quantity measurement: This cluster uses a load cell to measure the dispensed material
-5. Wireless control: This cluster lets the operator send commands to the dispenser and receive status updates
-6. Feedback control: This cluster regulates dispensing and motor speed based on the measured material quantity
-7. Power supply: This cluster provides power to the dispenser’s electronics and mechanical components
-8. Safety and dust management: This cluster reduces cement dust exposure by enclosing mechanical parts and protecting the operator from moving parts and high voltages
-## 5.5 Interaction Between Subsystems
-Cement dispensing bot has four main subsystems: material, data, spatial, and energy. Although these systems perform different tasks, they must work together to form a working system.
-### 5.5.1 Subsystem Table
+|---|---|---|
+| Mobility | Move, turn, and transport the robot | Chassis, wheels, two DC motors |
+| Storage | Store cement and protect it from external exposure | Hopper and lid |
+| Material Flow | Move cement towards the outlet | Screw agitator and geared motor |
+| Dispensing | Control cement discharge | Dispensing gate and stepper motor |
+| Obstacle Detection | Detect objects in the robot's path | IR sensor |
+| Control | Process sensor inputs and control mechanisms | Arduino UNO and motor drivers |
+| Power Management | Supply and regulate electrical power | Battery and buck converter |
+| Structural Support | Support mechanical and electrical components | Acrylic sheet frame |
+
+### 7.2 Function Cluster Descriptions
+
+**1. Mobility**
+
+Moves the cement dispenser using two rear-wheel drive motors. The front wheels provide passive support and stability.
+
+**2. Storage**
+
+Stores dry cement inside a covered hopper and reduces exposure to external conditions.
+
+**3. Material Flow**
+
+Transfers cement from the hopper towards the dispensing outlet using a rotating screw agitator.
+
+**4. Dispensing**
+
+Controls the release of cement through a gate operated by a stepper motor.
+
+**5. Obstacle Detection**
+
+Detects nearby obstacles using an IR sensor and sends signals to the Arduino controller.
+
+**6. Control**
+
+Processes sensor inputs and controls the movement motors, screw agitator, and dispensing gate.
+
+**7. Power Management**
+
+Distributes electrical power from the battery and provides regulated voltage through the buck converter.
+
+**8. Structural Support**
+
+Holds the mechanical and electrical components together using an acrylic sheet frame.
+
+---
+
+##  8. Interaction Between Subsystems
+
+The cement dispenser consists of four major interacting subsystems:
+
+1. Material Subsystem
+2. Data Subsystem
+3. Spatial Subsystem
+4. Energy Subsystem
+
+### 8.1 Subsystem Table
+
 | Subsystem | Inputs | Outputs | Main Components |
-|:---|:---|:---|:---|
-| Material | Dry cement, mechanical loads, and motion | Stored, transported, and dispensed cement | Hopper, auger, outlet, chassis, and wheels |
-| Data | Wireless commands, load-cell signals, and motor feedback | Motor commands, measured mass, alerts, and status | Controller, wireless module, load-cell amplifier, and sensors |
-| Spatial | Position, dimensions, clearances, and worksite conditions | Machine location, alignment, and collision avoidance | Chassis, hopper, auger, wheels, and mounting structure |
-| Energy | Battery power and operator power commands | Mechanical motion, material transport, and electronics power | Battery, motors, motor drivers, and power regulators
-### 5.5.2 Interaction Table
-| Subsystem Interaction | Type of Interaction | Description | Design Consideration |
-|:---|:---|:---|:---|
-| Material ↔ Data | Measurement and feedback | The load-cell measures the dispensed cement, and the controller uses this information to stop dispensing. | Calibration and material isolation are needed to achieve accurate measurements and minimize errors due to vibration and material inertia. |
-| Material ↔ Spatial | Layout and movement | The hopper, auger, and wheels must fit within the machine’s dimensions while maintaining functionality. | Avoid machine rollover, dispensing obstructions, and interference between the wheels and the dispensing mechanism. |
-| Material ↔ Energy | Motion and forces | The auger motor converts electrical energy into rotational motion to transport the material. The drive motor provides mechanical power to move the machine. | Select appropriate motor ratings to overcome friction and achieve the desired dispensing rate. |
-| Data ↔ Energy | Power and signal integrity | The controller, wireless module, load-cell amplifier, and sensors require stable power supply and signal integrity. | Isolate the motor drive electronics from the signal processing and wireless circuits to minimize noise and voltage fluctuations. |
-| Data ↔ Spatial | Operating state and position sensing | The controller uses the position and motion information to manage dispensing and navigation. | The dispensing operation can be disabled when the machine is not in the correct position or is moving |
-| Spatial ↔ Energy | Resistance and motion | The terrain, wheel size, ground friction, and machine center of gravity affect energy consumption and machine motion. | Size the battery according to the expected motor current, duty cycle, and operating time. Keep the center of gravity low to maximize stability. |
-### 5.5.3 Detailed Subsystem Interactions
+|---|---|---|---|
+| Material | Dry cement and mechanical movement | Stored, transported, and dispensed cement | Hopper, screw agitator, outlet and gate |
+| Data | Sensor signals and control inputs | Motor commands and operating actions | Arduino UNO, IR sensor and motor drivers |
+| Spatial | Chassis dimensions, wheel arrangement and surroundings | Robot movement and obstacle response | Acrylic frame, wheels and motors |
+| Energy | 12 V battery supply | Electrical power for movement, feeding and control | Battery, motors, drivers and buck converter |
+
+### 8.2 Subsystem Interaction Table
+
+| Subsystem Interaction | Type | Description |
+|---|---|---|
+| Material ↔ Data | Control and operation | Arduino controls the screw agitator and dispensing gate |
+| Material ↔ Spatial | Physical arrangement | Hopper, screw, and outlet are mounted on the chassis |
+| Material ↔ Energy | Mechanical energy conversion | Geared motor rotates the screw agitator |
+| Data ↔ Energy | Power and signals | Controller and sensors receive regulated power |
+| Data ↔ Spatial | Obstacle detection | IR sensor detects obstacles and sends signals to the controller |
+| Spatial ↔ Energy | Movement and power | Rear drive motors convert electrical energy into mechanical movement |
+
+### 8.3 Detailed Subsystem Interactions
+
 #### 1. Material Subsystem
-The material subsystem transports dry cement from the hopper to the dispensing outlet. It must be designed to minimize dust generation and exposure while ensuring consistent material flow. The dispensing outlet must allow the operator to direct the material stream into the desired receiving container.
+
+The material subsystem is responsible for storing, moving, and dispensing dry cement.
+
+Cement is stored inside the hopper. Due to the tapered hopper arrangement, cement moves towards the lower outlet.
+
+The screw agitator transfers cement towards the dispensing mechanism.
+
+The dispensing gate controls the release of cement through the outlet.
+
 #### 2. Data Subsystem
-The data subsystem receives wireless operator commands, processes the dispensing data, and provides feedback to the operator. It consists of the dispensing controller, the wireless communication module, and the quantity measurement circuitry. The data management function must be carefully tuned to minimize measurement errors due to mechanical vibrations, material inertia, and signal noise.
+
+The data subsystem consists of the Arduino UNO, IR sensor, and motor drivers.
+
+The Arduino UNO acts as the main controller and processes the input received from the IR sensor.
+
+Based on the operating conditions, it controls the two rear-wheel drive motors, screw agitator motor, and stepper motor-operated dispensing gate.
+
+When an obstacle is detected, the controller performs the programmed obstacle-response action and prevents unsafe dispensing.
+
 #### 3. Spatial Subsystem
-The spatial subsystem defines the overall layout of the mobile dispenser. It determines the placement of the hopper, auger, wheels, and other components to ensure functionality while minimizing the machine’s size and weight. The hopper and dispensing outlet must be located in an accessible position, and the working part of the auger must be isolated from the main frame.
+
+The spatial subsystem defines the physical arrangement and movement of the prototype.
+
+The acrylic sheet chassis supports the hopper, battery, motors, and electronic enclosure.
+
+Two DC motors are mounted to drive the rear wheels, while the front wheels provide passive support.
+
+The hopper is positioned above the screw agitator and dispensing mechanism to allow cement to move towards the outlet.
+
 #### 4. Energy Subsystem
-The energy subsystem supplies electrical power to the drive motor, auger motor, controller, and other electronics. The power source consists of a rechargeable battery and voltage regulators that provide stable power to the different subsystems. The battery size must be selected according to the motor current requirements and estimated operating time.
-| Cost Effectiveness | 6 | 0 | ++ | 0 | -- |
-| Wireless Operation | 5 | ++ | + | 0 | + |
-| Weighted Total | | 77 | 73 | 0 | -8 |
 
-Note: These are provisional scores for the assumed architectures below. The weighted total is calculated by considering the weights of each criterion.
+The energy subsystem supplies electrical power to the complete prototype.
 
-### Description of design alternatives
+A 12 V battery acts as the main power source.
 
-Design 1: Mobile hopper with a motorised auger (screw) dispenser, load-cell measurement and wireless control.
-Design 2: Mobile hopper with a motorised gravity gate, load-cell measurement and wireless control.
-Design 3: Basic mobile hopper with a dispensing gate (datum).
-Design 4: Cement transfer and dispensing using vacuum or pneumatic system.
-## 5.1.2 Justification for Scores Given
-### Design 2: Motorised gravity gate + load cell
-| Objective | Score | Justification |
-|:---|:---:|:---|
-| Safety | 0 | Wireless operation is possible, but an open gate will let out cement dust unless enclosed. |
-| Dispensing Accuracy | + | A load cell can measure the dispensed mass, although the flow rate and bridging may affect the consistency. |
-| Portability | ++ | The gravity gate mechanism has smaller components than a motorised auger, and could be light. |
-| Dust Control | + | Enclosure of hopper reduces dust, but the flow opening may let some dust out. |
-| Ease of Prototyping | ++ | The hopper, gate actuator, load cell and microcontroller could be assembled with relative ease. |
-| Use of Standard Parts | ++ | Common actuators, fasteners, hinges, sheet metal and electronics could be used. |
-| Cost Effectiveness | ++ | Fewer mechanisms than in design 1, reducing the fabrication and maintenance costs. |
-| Wireless Operation | + | Wireless operation is relatively simple, but stopping at the target mass may require precision gate control. |
-### Design 3: Basic hopper (datum)
-Design 3 is a reference point for the comparison, and does not have load measuring, motorised gate or wireless control.
-| Objective | Score | Justification |
-|:---|:---:|:---|
-| Safety | 0 | Establishes the reference point for the comparison. |
-| Dispensing Accuracy | 0 | Establishes the reference point for the comparison. |
-| Portability | 0 | Establishes the reference point for the comparison. |
-| Dust Control | 0 | Establishes the reference point for the comparison. |
-| Ease of Prototyping | 0 | Establishes the reference point for the comparison. |
-| Use of Standard Parts | 0 | Establishes the reference point for the comparison. |
-| Cost Effectiveness | 0 | Establishes the reference point for the comparison. |
-| Wireless Operation | 0 | Establishes the reference point for the comparison. |
-### Design 4: Vacuum or pneumatic transfer system
-| Objective | Score | Justification |
-|:---|:---:|:---|
-| Safety | - | Higher operating pressure or suction creates additional safety concerns, requiring additional protection. |
-| Dispensing Accuracy | + | Controlled transfer of cement allows accurate dispensing, but requires additional measurement or metering mechanism. |
-| Dispensing Accuracy | + | Controlled transfer of cement allows accurate dispensing, but requires additional measurement or metering mechanism. |
-| Portability | - | The additional equipment needed for vacuum or pressure systems adds bulk and weight. |
-| Dust Control | ++ | Encapsulation of the transfer reduces the amount of dust dispersed into the air. |
-| Ease of Prototyping | - | Additional considerations for airflow, enclosures, valves and filtration add to the complexity. |
-| Use of Standard Parts | - | Encapsulation and valves may require additional parts, although blowers or vacuum pumps are generally available. |
-| Cost Effectiveness | -- | Extra equipment and maintenance increase the cost significantly. |
-| Wireless Operation | + | Electronic systems can be controlled remotely, but do not reduce complexity of transfer mechanism. |
-## 5.2 Selected Design
-Recommended concept: Design 1 — Mobile auger-based cement dispenser with load-cell feedback and wireless control.
-Design 1 has the best provisional weighted score of 77. It provides the combination of controlled dispensing, quantity measurement, portability and wireless operation.
+The battery supplies power to the DC drive motors, geared DC motor, and motor driver circuits according to their electrical requirements.
 
+A buck converter reduces the 12 V supply to regulated 5 V for the Arduino UNO and other compatible components.
 
+The stepper motor receives power through a compatible stepper motor driver.
 
+---
 
+## 9. Component List and Specifications
 
+| No. | Component | Quantity | Function |
+|---|---|---:|---|
+| 1 | DC geared motor (wheel drive) | 2 | Drives the rear wheels |
+| 2 | DC geared motor (agitator) | 1 | Operates the screw agitator |
+| 3 | L298N motor driver | 2 | Controls the DC motors |
+| 4 | Stepper motor | 1 | Operates the dispensing gate |
+| 5 | Stepper motor driver | 1 | Controls the stepper motor |
+| 6 | IR sensor | 1 | Detects obstacles |
+| 7 | Arduino UNO | 1 | Main controller |
+| 8 | 12 V battery | 1 | Main power supply |
+| 9 | Buck converter | 1 | Converts 12 V to 5 V |
+| 10 | Acrylic sheet | As required | Chassis and structural support |
+| 11 | Wheels | 4 | Two driven rear wheels and two passive front wheels |
+| 12 | Cement hopper with lid | 1 | Stores cement |
+| 13 | Screw agitator | 1 | Transfers cement towards the outlet |
+| 14 | Dispensing gate | 1 | Controls cement discharge |
+| 15 | Electronic enclosure | 1 | Protects control electronics |
 
+---
 
+##  10. Electrical System and Connections
 
+The electrical system consists of the Arduino UNO, two L298N motor drivers, IR sensor, stepper motor driver, battery, and buck converter.
 
+### 10.1 Proposed Arduino Pin Connections
 
+| Module | Arduino UNO Pin |
+|---|---|
+| IR Sensor OUT | D2 |
+| Wheel Driver IN1 | D7 |
+| Wheel Driver IN2 | D8 |
+| Wheel Driver IN3 | D10 |
+| Wheel Driver IN4 | D11 |
+| Wheel Driver ENA | D5 (PWM) |
+| Wheel Driver ENB | D6 (PWM) |
+| Stepper Driver STEP | D3 |
+| Stepper Driver DIR | D4 |
+| Stepper Driver ENABLE | D12 (optional) |
+| Screw Driver IN1 | A0 |
+| Screw Driver IN2 | A1 |
+| Screw Driver ENA | D9 (PWM) |
 
+**Note:** The stepper driver connections above are a proposed STEP/DIR arrangement suitable for drivers such as A4988 or DRV8825. Verify the actual driver before wiring. A compatible external supply and common signal ground are required. The screw driver must have a compatible motor supply.
 
-### Justification for the choice
-1. Dispensing Accuracy: The use of a load cell in design 1 allows measuring of the dispensed quantity, rather than relying on visual estimation.
-2. Controlled Flow: An auger allows regulation of the material flow and reduction of dust compared to a gravity gate.
-3. Reduced Dust: An enclosed hopper and auger minimises the dispersion of cement dust.
-4. Portability: A wheeled platform allows transport of the hopper to the desired location.
-5. Wireless Operation: The dispensing unit can be controlled remotely, including the selection of the dispensed quantity.
-6. Expansion Potential: Additional features, such as battery status indication, low-cement warnings and dispensing history tracking, can be added in the future. This design can be refined to provide more functions.
-### Additional considerations
-- The hopper and auger need to be wear-resistant and not absorb moisture.
-- The hopper geometry should reduce the risk of clogging.
-- The load cell needs to be calibrated and protected from vibrations.
-- The controller needs to compensate for inertia of the auger motor.
-- Moving parts should be enclosed, and an emergency stop provided.
-- The electronics need to be protected from dust and accidental contact.
-- The prototype needs to be tested for accuracy, stability, battery performance and cost.
-Prototype recommendation: Use a small wheeled platform, covered hopper, low-voltage geared motor, auger, load cell, microcontroller, motor driver, battery and wireless link. Test the dispensing mechanism on a stand before adding the wheeled platform.
-## 5.3 Product Architecture
-Product architecture deals with allocation of the product’s functions to physical components.
-### 5.3.1 Main Modules
-| Module | Main Components | Primary Function |
-|:---|:---|:---|
-| Mobile Platform | Wheels, frame, chassis and drive motors | Transport the machine and cement |
-| Cement Storage | Covered hopper, lid, seals and outlet | Store cement and reduce dust emission |
-| Metering Mechanism | Auger, housing, bearings and geared motor | Transfer cement to the outlet |
-| Quantity Measurement | Load cell, mounting plate and amplifier | Measure the mass of dispensed cement |
-| Control System | Microcontroller, motor drivers and software | Control movement and dispensing mechanism |
-| Wireless Interface | Bluetooth/WiFi module and operator interface | Receive input and provide operational feedback |
-| Power System | Rechargeable battery, regulators, switches and wiring | Distribute power to the subsystems |
-| Safety System | Emergency stop, guards, seals and protection | Reduce the risks to the operator and equipment |
-The final configuration depends on the measurement method: does the load cell measure the dispensed cement, or the mass of cement in the hopper? The measurement system needs to differentiate between the mass of cement dispensed and the mass of cement in the hopper.
-### 5.3.2 Architecture Description
-The mobile platform carries the hopper, metering mechanism and power supply. The hopper holds dry cement and feeds the metering mechanism. The motorised auger transports cement to the outlet, while the load cell measures the dispensed quantity. The control system receives operator input and regulates the motor. The power system distributes the power to the motors and electronics. The safety system protects the operator and equipment.
-## 5.4 Function Clustering
+### 10.2 Power Distribution
 
+- The 12 V battery supplies the main power.
+- The L298N drivers receive the required motor supply.
+- The buck converter converts 12 V to regulated 5 V.
+- The Arduino UNO and compatible sensors receive regulated 5 V.
+- The stepper motor receives power through its dedicated driver.
+- All controller and driver signal grounds must be connected appropriately.
 
+---
 
-# Cement-Dispensing Mobile Prototype
+## 11. Working Principle
 
-## Overview
+The Autonomous Cement Dispenser operates by combining mobile transportation, screw-based cement feeding, controlled dispensing, and obstacle detection.
 
-A small autonomous (or semi-autonomous) cart that carries cement in a hopper and meters it out through a rotary vane gate while driving along a path.
+### Working Sequence
 
-## Components List
+1. **Cement Loading:** Dry cement is filled into the hopper, and the lid is closed.
+2. **Power Supply:** The 12 V battery supplies electrical power to the prototype.
+3. **Controller Initialization:** Arduino UNO initializes the motor drivers and IR sensor.
+4. **Robot Movement:** Two DC motors drive the rear wheels while the front wheels provide passive support.
+5. **Screw Agitation:** The 12 V geared DC motor rotates the screw agitator and moves cement towards the dispensing outlet.
+6. **Obstacle Detection:** The front-mounted IR sensor checks for nearby obstacles.
+7. **Gate Operation:** When dispensing is permitted, the stepper motor operates the dispensing gate.
+8. **Cement Discharge:** Cement passes through the dispensing outlet.
+9. **Gate Closure:** The stepper motor closes the gate when dispensing is stopped or an obstacle is detected.
+10. **Operation Completion:** The system remains ready for the next movement or dispensing operation.
 
-| No. | Component |
-|-----|-----------|
-| 1 | Hopper lid |
-| 2 | Cement bed |
-| 3 | Central wheel / rotor |
-| 4 | Rotary vane gate (with gearmotor vane drive) |
-| 5 | Straight chute |
-| 6 | Arduino + motor driver (controller) |
-| 7 | Power bank |
-| 8 | IR obstacle sensor |
-| 9 | Chain / belt drive |
-| 10 | DC drive motor |
-| 11 | Rear drive wheel |
-| 12 | Front caster |
-| 13 | PVC / acrylic chassis |
+---
 
-## Mechanisms and Where They Are Used
+##  12. Overall Prototype Specifications
 
-| No. | Mechanism | Location in Prototype | Function |
-|-----|-----------|-----------------------|----------|
-| 1 | Gravity feed (hopper) | Hopper (1) and cement bed (2) | Tapered funnel lets cement flow to the outlet by gravity. |
-| 2 | Rotary vane (star-wheel) metering | Central rotor (3) inside vane gate (4) | Each pocket holds a fixed volume of cement, releasing it in measured doses. Acts as an air-lock/gate that stops flow when stationary. |
-| 3 | Gearmotor drive (speed reduction) | Vane drive motor beside the rotor | Reduces speed and increases torque so the vane wheel turns slowly and strongly against the cement load. |
-| 4 | Direct shaft coupling | Shaft between gearmotor and rotor (3) | Transfers rotation straight to the vane wheel. |
-| 5 | Gravity discharge chute | Straight chute (5) below the rotor | Guides metered cement to the ground in a straight, controlled stream. |
-| 6 | Belt / chain drive | Between DC drive motor (10) and rear drive wheel (11) via (9) | Transmits power, allows speed/torque reduction, and absorbs shock (belt). |
-| 7 | Wheeled locomotion (rear drive + front caster) | Rear drive wheel (11), front caster (12) | Rear wheel propels the cart; swiveling caster supports the front and allows turning. |
-| 8 | Electronic control (microcontroller + driver) | Controller (6) | Reads the sensor, switches drive and vane motors on/off, and sets speed. |
-| 9 | Sensor-based obstacle detection | IR obstacle sensor (8) at the front | Detects objects ahead and signals the controller to stop or avoid; prevents dispensing in the wrong place. |
-| 10 | Portable DC power supply | Power bank (7) | Powers the electronics and motors. |
-| 11 | Structural frame | PVC / acrylic chassis (13) | Light, rigid base holding hopper, motors, electronics and wheels. |
+| Parameter | Specification |
+|---|---|
+| Prototype Name | Autonomous Cement Dispenser |
+| Robot Type | Mobile Cement Dispenser |
+| Drive Arrangement | Rear-wheel 2WD |
+| Drive Motors | 2 DC motors |
+| Front Wheels | Passive support |
+| Frame Material | Acrylic sheet |
+| Chassis Dimensions | 400 × 300 mm |
+| Main Assembly Dimensions | 400 × 300 × 360 mm |
+| Overall Dimensions | 480 × 380 × 360 mm |
+| Hopper Capacity | Approximately 10 litres |
+| Hopper Volume | Approximately 0.35 ft³ |
+| Screw Diameter | 25 mm |
+| Screw Pitch | 25 mm |
+| Screw Motor | 12 V DC geared motor |
+| Gate Opening | Approximately 50 × 50 mm |
+| Gate Actuator | Stepper motor |
+| Controller | Arduino UNO |
+| Motor Driver | L298N |
+| Obstacle Sensor | IR sensor |
+| Main Power | 12 V battery |
+| Regulated Power | 5 V buck converter |
 
-## Working Sequence
+---
 
-1. Cement is loaded into the hopper (1, 2) and the lid is closed.
-2. The power bank (7) energizes the controller (6).
-3. The controller runs the DC drive motor (10); the belt/chain drive (9) turns the rear wheel (11), moving the cart on the rear wheel and front caster (12).
-4. The gearmotor turns the rotary vane gate (3, 4), metering cement into the straight chute (5) and onto the ground.
-5. If the IR sensor (8) detects an obstacle, the controller stops the drive motor and/or the vane motor.
+##  13. Safety and Design Considerations
 
-Function clustering groups functions into clusters that define modules for construction, testing, maintenance and development.
-| Function Cluster | Functions | Components Involved |
-|:---|:---|:---|
-| Mobility | Move, steer and stop the bot | Chassis, wheels, drive motors and motor drivers |
-| Storage | Store cement and protect it from moisture | Hopper, lid, seals and supporting frame |
-| Material Flow | Transfer cement to the outlet | Auger, housing, bearings and geared motor |
-| Quantity Measurement | Measure delivered mass and compare it with the target | Load cell, amplifier and controller |
-| Wireless Control | Receive commands and transmit operating status | Wireless module and operator interface |
-| Feedback Control | Regulate dispensing based on measured mass | Microcontroller, software and motor driver |
-| Energy Management | Store, regulate and distribute power | Battery, regulators, switches and wiring |
-| Safety and Dust Management | Reduce exposure and protect moving and electrical components | Covers, seals, guards, emergency stop and suitable filtration |
-### Description of Clusters
-1. Mobility: Moving the bot from place to place, and controlling its orientation and speed.
-2. Storage: Holding cement in a dry hopper and reducing the exposure of cement and equipment to the environment.
-3. Material flow: Feeding cement from the hopper to the auger, and further to the outlet.
-4. Quantity measurement: Using a load cell to measure the dispensed quantity.
-5. Wireless control: Receiving operator commands via Bluetooth or WiFi and transmitting the status information.
-6. Feedback control: Processing the measurement information and regulating the dispensing motor to reach the target quantity.
-7. Energy management: Allocating the power from the battery to the motors and electronics.
-8. Safety and dust management: Preventing exposure to cement dust and protecting the moving parts and electronics from the environment.
-## 5.5 Interaction Between Subsystems
-The dispense bot comprises four subsystems: material, data, spatial and energy. Each subsystem contains multiple components, and the four subsystems interact in a complex manner. In general, the subsystems exist to perform a specific set of functions, but these functions are achieved through the interaction between components. The interactions are described below.
-### 5.5.1 Subsystem Table
-| Subsystem | Inputs | Outputs | Main Components |
-|:---|:---|:---|:---|
-| Material | Dry cement, mechanical loads and motion | Stored, transported and dispensed cement | Hopper, auger, outlet, chassis and wheels |
-| Data | Wireless commands, load-cell signals and motor feedback | Motor commands, measured mass, alerts and status | Controller, wireless module, load cell and software |
-| Spatial | Position, dimensions, clearances and worksite conditions | Machine placement, alignment and collision avoidance | Chassis, hopper, wheels, auger and mounting structure |
-| Energy | Battery energy and operator power commands | Mechanical movement, cement feeding and electronic operation | Battery, motors, motor drivers and power regulators |
-### 5.5.2 Interaction Table
-| Subsystem Interaction | Type of Interaction | Description | Design Consideration |
-|:---|:---|:---|:---|
-| Material ↔ Data | Measurement and feedback | The load cell measures cement mass, and the controller uses this measurement to regulate the auger. | Calibrate the load cell and compensate for vibration and material falling after shutdown. |
-| Material ↔ Spatial | Physical layout and movement | The hopper, auger and chassis must fit within a compact workspace while being accessible. | Prevent tipping, blockages and interference between wheels and dispensing outlet. |
-| Material ↔ Energy | Mechanical energy conversion | The auger motor converts electrical energy into rotation to move cement, while the drive motors move the loaded bot. | Select motors with sufficient torque for the expected cement load and material resistance. |
-| Data ↔ Energy | Power and electrical signals | The controller, wireless module, load-cell amplifier and sensors require regulated power. | Prevent motor electrical noise and voltage drops from disrupting measurements or communication. |
-| Data ↔ Spatial | Position and operating information | The controller uses the bot position and operating state to manage dispensing and movement. | Permit dispensing only when the bot is positioned correctly and, if required, not moving. |
-| Spatial ↔ Energy | Movement resistance and power demand | The material load, terrain, wheel size and chassis geometry defines the power needs for movement. | Keep the centre of mass low, and ensure the battery power is sufficient for the expected operations. |
+- The acrylic frame must support the complete assembly without excessive bending.
+- The hopper must be securely mounted to prevent material spillage.
+- The screw agitator should be properly aligned with the dispensing outlet.
+- The stepper motor must provide sufficient torque for gate operation.
+- The IR sensor should be positioned to detect obstacles in front of the robot.
+- The electronic enclosure should protect circuits from cement dust.
+- Electrical connections must be insulated and secured.
+- Motor drivers must be protected against overheating.
+- The battery must be operated within its rated voltage and current limits.
+- The hopper and screw agitator should be cleaned regularly to prevent cement accumulation.
+
+---
+
+##  14. Design Limitations
+
+The current prototype is designed for small-scale dry cement transportation and dispensing.
+
+The following features are not included in the present design:
+
+- GPS-based navigation.
+- Fully autonomous path planning.
+- Wireless Bluetooth or Wi-Fi operation.
+- Load-cell-based cement quantity measurement.
+- Automatic target-weight dispensing.
+- Wet concrete handling or cement mixing.
+- Heavy industrial cement transportation.
+- Verified dispensing accuracy or calibrated mass measurement.
+
+The IR sensor provides obstacle detection, but the robot does not perform autonomous route planning.
+
+The stepper motor controls the dispensing gate, but the quantity of cement discharged is not measured by a load cell.
+
+---
+
+##  15. Future Scope
+
+The prototype can be improved in future versions by integrating:
+
+1. Wireless Bluetooth or Wi-Fi control.
+2. Ultrasonic sensors for improved obstacle detection.
+3. Load-cell-based cement quantity measurement.
+4. LCD or OLED display for operating information.
+5. Battery-level monitoring.
+6. Emergency-stop functionality.
+7. Improved dust-resistant enclosure.
+8. Automatic dispensing quantity control.
+9. Improved screw agitator design for better material flow.
+10. Advanced autonomous navigation.
+
+These features are proposed improvements and are not part of the current prototype.
+
+---
+
+## 16. Conclusion
+
+The Autonomous Cement Dispenser Prototype demonstrates the integration of mechanical, electrical, and embedded control systems into a single mobile cement dispensing unit.
+
+The prototype combines a rear-wheel two-wheel-drive mechanism, a covered cement hopper, a screw agitator, a stepper motor-operated dispensing gate, and an IR-based obstacle detection system.
+
+The Arduino UNO coordinates the different operations, while the 12 V battery and buck converter provide electrical power to the system.
+
+The use of an acrylic sheet frame and commonly available components makes the design suitable for a low-cost educational engineering prototype.
+
+The project aims to reduce manual cement handling, minimize workers' exposure to cement dust, and improve convenience in small-scale construction applications.
+
+---
+
+## 17. Project Information
+
+| Field | Details |
+|---|---|
+| Project Name | Autonomous Cement Dispenser Prototype |
+| Domain | Robotics and Embedded Systems |
+| Controller | Arduino UNO |
+| Programming Platform | Arduino IDE |
+| Drive System | Rear-wheel 2WD |
+| Material Handling | Screw Agitator |
+| Dispensing Mechanism | Stepper Motor-operated Gate |
+| Obstacle Detection | IR Sensor |
+| Frame Material | Acrylic Sheet |
+| Power Supply | 12 V Battery |
+
+**Project Category:** Academic Engineering Prototype
+
+**Application:** Small-scale construction and cement handling
+
+**Project Status:** Prototype Design and Development
