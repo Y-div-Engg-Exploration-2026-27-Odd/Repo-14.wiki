@@ -42,49 +42,118 @@ Gravity feeders: cannot move or measure what they release
 Screw-conveyor dosers: accurate, but fixed, not mobile
 Gap: no small, low-cost, mobile unit combines storage, transport and measured dispensing.
 
-**Basic Requirements**
-Functional
-Move in all directions and stop immediately in an emergency
-Store 2–5 kg of dry cement without clogging or spillage
-Dispense on command and control the flow
-Measure the quantity (load cell or timer) and stop at the set amount
-Receive commands wirelessly and show the amount, status and faults
-Sense obstacles and stop
-Supply power with battery protection, on a rigid frame
-Constraints
-Size about 45–50 × 25–30 × 30–35 cm
-Accuracy within ±5–10%
-At least one full working session per charge
-Electronics protected from dust and moisture
-Low cost, easily available parts, simple for a non-technical operator
-Dry cement only, with no mixing or autonomous navigation
-Safety
-Red emergency stop that cuts power to all motors
-Workers kept clear of the travel path
-Clean after use, and inspect wheels and nozzle regularly
 
-3.3 identifying clients objectives
 
-1. Reduce workers’ exposure to cement dust.
-2. Reduce manual carrying, scooping, and pouring.
-3. Transport dry cement to the work location.
-4. Carry a dry-cement payload of 2–5 kg.
-5. Fit within the specified dimensions of approximately 45–50 × 25–30 × 30–35 cm.
-6. Operate on level or lightly uneven surfaces.
-7. Move in all directions as required by the design.
-8. Stop immediately in an emergency.
-9. Detect obstacles and stop to avoid collisions.
-10. Store a full batch of dry cement securely.
-11. Keep the cement dry during operation.
-12. Dispense cement on command through a controlled mechanism.
-13. Direct the cement outflow to the intended location.
-14. Measure the quantity dispensed using a load cell or timer.
-15. Stop dispensing when the user-set quantity is reached.
-16. Achieve dispensing accuracy within ±5–10%.
-17. Provide repeatable dispensing with minimal spillage and clogging.
-18. Receive user commands and quantity settings wirelessly.
-19. Display the dispensed amount, operating status, and faults.
-20. Run for a full working session on one battery charge while remaining affordable, dust- and moisture-protected, and simple to refill, clean, and maintain.
+CONSTRAINTS;
+
+1:*The robot should be compact and should not occupy too much space.
+
+2:It should be strong enough to carry cement without becoming unstable.
+
+3:It should move easily around a construction site.
+
+4:It should work on normal and slightly uneven surfaces.
+
+5:The cement should be stored safely without spilling during movement.
+
+6:The dispensing mechanism should not get blocked by cement.
+
+7:The robot should operate using a rechargeable battery.
+
+8:It should not consume too much power during operation
+
+9:The system should be affordable and made using easily available components.
+
+10:The electronic components should be protected from cement dust.
+
+11:The robot should be simple to operate and maintain.
+
+12:The design should be safe for workers and nearby objects.
+
+13:The prototype should be suitable for handling and dispensing dry cement only.
+ 
+
+
+
+OBJECTIVES 
+
+Reduce workers' exposure to cement dust.
+
+Reduce manual effort in carrying and handling cement.
+
+Transport cement to the required construction location.
+
+Provide a stable and mobile four-wheel-drive system.
+
+Store cement safely inside a hopper.
+
+Prevent cement from spilling during transportation.
+
+Make the robot compact and easy to operate.
+
+Ensure smooth movement on construction surfaces.
+
+Automatically move cement towards the dispensing outlet.
+
+Prevent cement from getting stuck inside the hopper.
+
+Dispense cement through an automatic gate mechanism.
+
+Control the flow of cement during dispensing.
+
+Detect obstacles in the robot's path.
+
+Stop or prevent dispensing when an obstacle is detected.
+
+Automate the movement and dispensing operations using a microcontroller.
+
+Provide a reliable power supply for the motors and electronic components.
+
+Reduce human involvement in the cement transportation and dispensing process.
+
+Develop a low-cost, efficient, and easy-to-maintain prototype.
+
+
+
+Basic idea of the prototype
+Manual cement handling: Requires workers to carry, scoop, and pour cement manually, creating dust and physical strain.
+
+Traditional cement transportation: Uses wheelbarrows and manual labour, requiring continuous human effort.
+
+Large cement dispensing machines: Expensive, bulky, and unsuitable for small construction requirements.
+
+Gravity-based dispensers: Allow cement to flow but provide limited control over material discharge.
+
+Screw conveyor systems: Help move cement and prevent clogging but are generally used in fixed installations.
+
+Gap: There is a need for a compact, low-cost, mobile cement dispenser that combines cement storage, transportation, obstacle detection, and automatic dispensing in a single prototype.
+
+Basic Requirements
+
+Functional Requirements
+
+Move around the construction area using a four-wheel-drive mechanism.
+
+Transport dry cement from one location to another.
+
+Store cement securely inside a hopper.
+
+Prevent cement from spilling during movement.
+
+Move cement towards the outlet using a screw agitator.
+
+Dispense cement through an automatically controlled gate.
+
+Control the opening and closing of the dispensing gate using a servo motor.
+
+Detect obstacles using an IR sensor.
+
+Close the dispensing gate when an obstacle is detected.
+
+Control the overall operation using an Arduino-based system.
+
+Supply power to the motors and electronic components using a battery.
+
 <meta name=ProgId content=Word.Document>
 <meta name=Generator content="Microsoft Word 15">
 <meta name=Originator content="Microsoft Word 15">
@@ -851,8 +920,11 @@ table.MsoTableGrid
 
 ## Problem Statement – Version 1: Identifying and Establishing Constraints
 
-There is a need for a compact, low-cost, mobile cement dispensing system that can carry dry cement to a work location and dispense a controlled, measurable amount with minimal manual handling, in place of today's hand carrying, scooping and pouring with the quantity judged by eye. The system must be designed within the following constraints. It is a <mark><b>small-scale prototype</b></mark>, about <mark><b>45 to 50 cm long, 25 to 30 cm wide and 30 to 35 cm high</b></mark>, with a <mark><b>small payload of about 2 to 5 kg</b></mark> of <mark><b>dry cement only</b></mark>. It excludes <mark><b>cement mixing, wet concrete, fully autonomous navigation and heavy industrial loads</b></mark>. It is meant for <mark><b>reasonably level or lightly uneven surfaces</b></mark>, under a <mark><b>human operator who supervises and refills it</b></mark>, with <mark><b>reliable wireless control over a short site distance</b></mark>. It must dispense <mark><b>within about ±5 to 10% of the set quantity</b></mark> and run for <mark><b>at least one full working session on a single battery charge</b></mark>. Its motors, bearings, sensors and electronics must be <mark><b>protected from cement dust and moisture</b></mark>, and its hopper must <mark><b>avoid bridging and clogging</b></mark>. <mark><b>Load-cell readings must stay stable</b></mark> despite vibration, and the frame must be <mark><b>strong enough for the load yet light and economical</b></mark>. The whole bot must be built within a <mark><b>limited budget and time</b></mark>, from <mark><b>easily available components</b></mark>, and be <mark><b>simple enough for a non-technical operator</b></mark> to use. The problem is therefore to design a small, affordable, wirelessly operated bot that delivers accurate, repeatable and safe dispensing while staying within these limits of size, load, accuracy, power, protection, cost and time.
+There is a need for a compact, low-cost, mobile cement dispensing system that can transport dry cement to the required construction location and dispense it with minimal manual effort, reducing the need for workers to carry, scoop, and pour cement manually. The system must be designed within the following constraints.
 
+It should be a small-scale prototype with approximate dimensions of 480 × 380 × 360 mm (including wheels) and a main chassis size of 400 × 300 × 360 mm (without wheels). It should have a cement storage capacity of approximately 10 litres (0.35 ft³) and be capable of carrying dry cement safely. The robot must use a four-wheel-drive arrangement powered by two DC motors, with a separate geared DC motor for operating the screw agitator. It should operate using a 12 V battery, with a 12 V to 5 V buck converter for supplying power to the control electronics and servo motor.
+
+The dispensing mechanism should include a 25 mm diameter screw agitator with a 25 mm pitch to move cement towards the outlet and reduce clogging. The outlet should have an approximate opening of 50 × 50 mm, controlled by a servo-operated dispensing gate. An Arduino UNO should control the motors and dispensing mechanism, while an IR sensor should detect obstacles during operation and help prevent dispensing when an obstacle is detected.
 
 ## Problem Statement – Version 2: Identifying and Establishing Functions
 
@@ -862,6 +934,8 @@ There is a need for a compact, low-cost, mobile cement dispensing system that ca
 
 <h2>Final Problem Statement</h2>
 
-Key: 🔴 Constraints | 🔵 Objectives | 🟢 Functions
+## **Final Problem Statement – Autonomous Cement Dispenser Robot**
 
-Workers still carry, scoop and pour dry cement by hand and judge the quantity by eye, which exposes them to harmful dust and heavy strain and gives inconsistent batches, so there is a need for a small, affordable, wirelessly operated bot to replace this. The bot must 🟢 move in all directions, stop immediately in an emergency, detect obstacles, store a full batch of dry cement, dispense it on command, measure the quantity by load cell or timer, and stop at the set quantity, while 🟢 receiving commands and displaying status and faults wirelessly. It must stay within 🔴 a 45-50 × 25-30 × 30-35 cm size, a 2-5 kg dry-cement payload, level or lightly uneven surfaces, a limited budget and time, and a hopper that does not clog and a load cell that stays stable under vibration. The aim is 🔵 accurate (±5-10%) and repeatable dispensing, protection of the mechanisms and electronics from dust and moisture, a full working session on one battery charge, and simple operation by a non-technical user. In this way, the operator is 🔵 kept clear of harmful dust and heavy physical strain while the cement delivered is consistent and safe to handle.
+There is a need for a **compact, low-cost, mobile cement dispensing robot** that can transport dry cement to the required construction location and dispense it with minimal manual handling, reducing workers' exposure to cement dust and physical strain. The prototype must fit within approximate dimensions of **480 × 380 × 360 mm**, carry cement in a **10-litre hopper**, and operate using a **12 V battery-powered system**. It should use a **four-wheel-drive arrangement powered by two DC motors**, with a screw agitator to prevent cement blockage and a servo-operated gate with an approximate **50 × 50 mm outlet** for controlled dispensing. An **Arduino UNO** should coordinate the movement and dispensing mechanisms, while an **IR sensor** detects obstacles and helps prevent unsafe dispensing. The system must have a stable frame, protected electronic components, reliable power regulation, and be suitable for reasonably level or slightly uneven surfaces. It is intended for **dry cement handling only**, excluding cement mixing, wet concrete handling, and heavy industrial applications. The overall design should be affordable, easy to operate, refill, clean, and maintain using readily available components.
+
+The main objective is to integrate **cement storage, transportation, screw-based feeding, controlled dispensing, and obstacle detection** into a single compact prototype that reduces manual labour and improves the safety and convenience of cement handling at construction sites.
